@@ -4,6 +4,18 @@ from database import execute_query, execute_query_one, login_required
 bp = Blueprint("documents", __name__)
 
 
+@bp.route("/public", methods=["GET"])
+def list_public_documents():
+    documents = execute_query(
+        """
+        SELECT d.* FROM documents d
+        WHERE d.deleted = FALSE
+        ORDER BY d.updated_at DESC
+        """
+    )
+    return jsonify(documents)
+
+
 @bp.route("", methods=["GET"])
 @login_required
 def list_documents():

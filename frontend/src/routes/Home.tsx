@@ -15,9 +15,7 @@ export default function Home() {
 
   const fetchDocuments = async () => {
     try {
-      const response = await fetch('http://localhost:5001/api/documents', {
-        credentials: 'include'
-      })
+      const response = await fetch('http://localhost:5001/api/documents/public')
       if (response.ok) {
         const data = await response.json()
         setDocuments(data)
@@ -47,11 +45,7 @@ export default function Home() {
   }
 
   onMount(() => {
-    if (isAuthenticated()) {
-      fetchDocuments()
-    } else {
-      setLoading(false)
-    }
+    fetchDocuments()
   })
 
   return (
@@ -68,33 +62,27 @@ export default function Home() {
         )}
       </div>
 
-      {isAuthenticated() ? (
-        loading() ? (
-          <div class="text-gray-500">Loading documents...</div>
-        ) : documents().length === 0 ? (
-          <div class="text-gray-500">
-            <p>No documents yet. Create your first document!</p>
-          </div>
-        ) : (
-          <div class="grid gap-4">
-            <For each={documents()}>
-              {(doc) => (
-                <a
-                  href={`/document/${doc.id}`}
-                  class="block p-4 border rounded hover:bg-gray-50"
-                >
-                  <h2 class="text-lg font-semibold">{doc.title}</h2>
-                  <p class="text-sm text-gray-500">
-                    Last updated: {new Date(doc.updated_at).toLocaleDateString()}
-                  </p>
-                </a>
-              )}
-            </For>
-          </div>
-        )
-      ) : (
+      {loading() ? (
+        <div class="text-gray-500">Loading documents...</div>
+      ) : documents().length === 0 ? (
         <div class="text-gray-500">
-          <p>Please log in to see your documents.</p>
+          <p>No documents yet. Create your first document!</p>
+        </div>
+      ) : (
+        <div class="grid gap-4">
+          <For each={documents()}>
+            {(doc) => (
+              <a
+                href={`/document/${doc.id}`}
+                class="block p-4 border rounded hover:bg-gray-50"
+              >
+                <h2 class="text-lg font-semibold">{doc.title}</h2>
+                <p class="text-sm text-gray-500">
+                  Last updated: {new Date(doc.updated_at).toLocaleDateString()}
+                </p>
+              </a>
+            )}
+          </For>
         </div>
       )}
     </div>
