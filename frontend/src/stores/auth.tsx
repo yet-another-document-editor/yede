@@ -25,7 +25,7 @@ export function AuthProvider(props: any) {
 
   const checkAuth = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/auth/me', {
+      const response = await fetch('http://localhost:5001/api/auth/me', {
         credentials: 'include'
       })
 
@@ -42,7 +42,7 @@ export function AuthProvider(props: any) {
   }
 
   const login = async (username: string, password: string) => {
-    const response = await fetch('http://localhost:5000/api/auth/login', {
+    const response = await fetch('http://localhost:5001/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -59,7 +59,7 @@ export function AuthProvider(props: any) {
   }
 
   const register = async (username: string, password: string) => {
-    const response = await fetch('http://localhost:5000/api/auth/register', {
+    const response = await fetch('http://localhost:5001/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -75,7 +75,7 @@ export function AuthProvider(props: any) {
   }
 
   const logout = async () => {
-    await fetch('http://localhost:5000/api/auth/logout', {
+    await fetch('http://localhost:5001/api/auth/logout', {
       method: 'POST',
       credentials: 'include'
     })

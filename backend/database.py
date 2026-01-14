@@ -62,5 +62,15 @@ def init_db():
         with open("queries/init_db.sql", "r") as f:
             execute_query(f.read(), fetch=False)
         print("Database initialized successfully")
+        seed_db()
     except Exception as e:
         print(f"Error initializing database: {e}")
+
+
+def seed_db():
+    try:
+        with open("queries/seed_db.sql", "r") as f:
+            execute_query(f.read(), fetch=False)
+        print("Database seeded successfully")
+    except Exception as e:
+        print(f"Error seeding database: {e}")

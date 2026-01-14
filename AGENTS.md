@@ -9,11 +9,12 @@
 ## Tech Stack
 
 ### Backend
+- Python 3.12
+- uv (package manager)
 - Flask 3.0.0 (web framework)
 - Flask-SocketIO 5.3.6 (WebSocket support)
 - psycopg2-binary 2.9.9 (PostgreSQL adapter)
 - bcrypt 4.1.1 (password hashing)
-- y-websocket 0.1.4 (CRDT sync)
 
 ### Frontend
 - Solid.js 1.8.11 (reactive framework)
@@ -36,7 +37,21 @@ npm run preview  # Preview production build
 ### Backend
 ```bash
 cd backend
-python app.py    # Start Flask server
+
+# Install dependencies
+uv sync                     # Install runtime dependencies
+uv sync --extra dev         # Install dev dependencies
+
+# Add/remove dependencies
+uv add <package>            # Add new dependency
+uv remove <package>         # Remove dependency
+
+# Run application
+uv run python app.py        # Start Flask server
+
+# Development tools
+uv run ruff check .         # Lint code
+uv run pytest               # Run tests
 ```
 
 ### Docker
@@ -140,7 +155,7 @@ test(auth): add unit tests for login
 - Cover session validation
 
 chore: upgrade Flask to 3.0.0
-- Update requirements.txt
+- Update pyproject.toml dependencies
 - Fix breaking changes in session handling
 ```
 
